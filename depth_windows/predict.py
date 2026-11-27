@@ -13,7 +13,7 @@ import zarr
 from vesuvius.ink_detection.inference import infer as villa
 
 
-def load_engine(checkpoint):
+def load_engine(checkpoint, mirror=False):
     # Use the same model, preprocessing, precision and tiling settings as Villa's CLI.
     args = villa.parse_args(
         [
@@ -37,6 +37,7 @@ def load_engine(checkpoint):
             "hann",
         ]
     )
+    args.tta_mirror = mirror
     torch.set_float32_matmul_precision("high")
     model = villa.configure_model(args)
     net, device = villa.prepare_model_for_inference(
@@ -116,9 +117,16 @@ if __name__ == "__main__":
     p.add_argument(
         "--direction", choices=("forward", "reverse", "both"), default="both"
     )
+    p.add_argument(
+        "--mirror",
+        action="store_true",
+        help="Also apply Villa's XY mirror averaging per depth window",
+    )
     args = p.parse_args()
     logging.basicConfig(level=logging.INFO)
     directions = (
         ("forward", "reverse") if args.direction == "both" else (args.direction,)
     )
-    predict(args.input, args.output, load_engine(args.checkpoint), directions)
+    predict(
+        args.input, args.output, load_engine(args.checkpoint, args.mirror), directions
+    )

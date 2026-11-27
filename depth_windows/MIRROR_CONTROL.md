@@ -1,0 +1,3 @@
+# Official mirror augmentation control
+
+After observing seed42 under the locked depth-window protocol, add one secondary comparison against Villa's built-in `--tta-mirror`. Use the same seven crops, both published seeds, centered inputs, reverse direction, and unchanged thresholds. Measure the official one-window mirror output and the maximum of the three mirrored depth windows. For each seed, compare both with their already specified unmirrored counterparts. No tuning or reselection. The square XY patch enables the four mirror variants (identity, two single-axis flips and a double flip). A single mirrored window evaluates four patch variants, while three mirrored windows evaluate twelve. Report the numbers and trade-offs whichever method wins.
