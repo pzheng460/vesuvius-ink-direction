@@ -1,2 +1,46 @@
-# vesuvius-ink-direction
-Review ink prediction direction in paired Vesuvius Challenge TIFFs
+# Choosing a depth direction for Vesuvius ink predictions
+
+Given Villa's forward and reverse probability TIFFs for one surface, `ink_direction.py` recommends which image to read first. When the signal is weak or spatially inconsistent, it asks for human review. Use this after running Villa with `--direction both`. Both inference passes still run. [Official ink detection tutorial](https://scrollprize.org/open_problems/ink_detection)
+
+## Try a real example
+
+With Python 3.12 in a virtual environment, install the dependencies and run the command from the repository root.
+
+```bash
+python -m pip install -r requirements.txt
+python ink_direction.py benchmark/pairs/0500p2_4864_1024/forward.tif benchmark/pairs/0500p2_4864_1024/reverse.tif
+```
+
+For Villa's single-segment command, a requested output of `ink.tif` produces `ink.tif` and `ink_reverse.tif`. Supply these raw 8-bit grayscale probability maps before any visualization stretch. Both maps must refer to the same registered surface, crop and model. Use `--output first-read.tif` to copy the recommendation in the original TIFF format. The destination must be new. Exit code 0 means a recommendation was issued. Exit code 2 with a JSON direction of `review` means inspect both images. Invalid input also returns an error, so automation should check the JSON.
+
+## How the recommendation works
+
+The tool reads corresponding 256×256 tiles on a uniform grid, up to 16 tiles per axis. Within common nonzero support it measures the distance between the median and the 98th percentile of each probability map. It keeps tiles with at least 256 shared pixels and at least 0.12 contrast on one side. It recommends a side when at least three tiles are informative, the median signed contrast gap reaches 0.025, and at least two-thirds of tiles agree. The comparison uses unannotated prediction maps. The decision rule and thresholds were fixed before scoring the four evaluation crops.
+
+A surface artifact can have high contrast. On weakly inked areas, even the better direction can produce a poor prediction. A recommendation selects an image to inspect and provides no evidence that a particular character is legible.
+
+## Evaluation
+
+We used the ScrollPrize seed42 step-075000 ink model to produce paired outputs on four labeled 512×512 crops, two per specimen. Within each specimen we selected spatially disjoint grid locations with high annotated foreground and background coverage before inspecting model results. The selector saw the probability TIFFs only. We evaluated the two maps at the same threshold (uint8 ≥128) inside the reference mask after removing 64 pixels of border. [Model and training materials](https://huggingface.co/scrollprize/ink_9um) · [Source data](https://huggingface.co/buckets/scrollprize/datasets/tree/ink)
+
+| Specimen and crop origin (Y, X) | Recommendation | Forward Dice | Reverse Dice |
+|---|---|---:|---:|
+| 0500P2 (4864, 1024) | Reverse | 0.000 | 0.668 |
+| 0500P2 (4864, 1536) | Reverse | 0.0003 | 0.739 |
+| MAN5 (1792, 3072) | Review both | 0.023 | 0.263 |
+| MAN5 (3072, 2816) | Reverse | 0.010 | 0.042 |
+
+The tool made three recommendations on four crops. All three picked the higher-Dice map. Always choosing reverse would also have picked the higher-Dice map on all four. The three recommendations represent opportunities to prioritize one view. Actual time saved and expert reading accuracy have yet to be measured. These crops are enriched for annotated writing and cover two specimens.
+
+As a separate sanity control, we ran a native 9.362 µm render of PHerc. 0139 w035. The tool selected **forward**, with Dice 0.968 versus 0.156 for reverse. The model was trained on w035, so this control is reported separately from the four evaluation crops.
+
+### Reproduce the comparison
+
+```bash
+python -m pip install Pillow
+python benchmark/score.py
+```
+
+Each crop includes the two raw TIFFs and a reference PNG. White marks ink, black marks annotated background and gray marks excluded pixels. The full outputs are in [results.json](benchmark/results.json). Optional regeneration instructions are in [benchmark/README.md](benchmark/README.md).
+
+The MIT license applies to the code. The source CT data and derived benchmark imagery retain the Vesuvius Challenge attribution and noncommercial terms. [Data license](https://creativecommons.org/licenses/by-nc/4.0/)

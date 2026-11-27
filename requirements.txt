@@ -1,0 +1,4 @@
+numpy>=1.26,<3
+tifffile>=2025.5.10
+zarr>=3.1,<4
+imagecodecs>=2025.3.30
