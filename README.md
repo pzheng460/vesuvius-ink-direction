@@ -2,6 +2,10 @@
 
 Run the official Villa ink model on three adjacent depth windows, inspect the output for each direction, and reproduce comparisons on public scroll labels. The repository also includes ready-to-run OME-Zarr examples and a tool for choosing which depth direction to inspect first.
 
+## False positives and blinded stroke tracing
+
+Ten additional regions include sparse writing and three zero-ink-label controls. The seed43 review filter removed 3,065 false positives at a cost of 40 true positives. The same rule failed its retention target on seed42. Download the score maps, compare the two-seed and official mirror alternatives, or give independent readers the complementary offline stroke-tracing forms. [Results, examples and reader forms](review/README.md)
+
 ## Three-window inference on new labeled regions
 
 A runnable Villa wrapper now predicts ink at three neighboring depth windows and preserves each raw TIFF for inspection. On seven previously untested regions across PHerc. 500P2, 841 and 9B, it improved reverse Dice at the fixed threshold on every crop for both published checkpoints relative to the same centered input with one window. More ink was detected, with more false positives. See the equal-compute comparison, official mirror control, per-crop results, and downloadable examples. [Run three-window inference and reproduce the results](depth_windows/README.md)

@@ -56,15 +56,15 @@ def select(cache):
                 _, minus_n, y, x, pos = min(ranked)
                 excluded.append((y, x, SIDE))
                 output.append(
-                    dict(
-                        specimen=specimen,
-                        y=y,
-                        x=x,
-                        side=SIDE,
-                        stratum=label,
-                        ink=pos,
-                        background=-minus_n - pos,
-                    )
+                    {
+                        "specimen": specimen,
+                        "y": y,
+                        "x": x,
+                        "side": SIDE,
+                        "stratum": label,
+                        "ink": pos,
+                        "background": -minus_n - pos,
+                    }
                 )
     return output
 

@@ -1,8 +1,9 @@
 """Fix cutoffs for three competing probability maps on the previous benchmark."""
 
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import numpy as np
 from PIL import Image
 

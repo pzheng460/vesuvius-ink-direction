@@ -1,0 +1,89 @@
+{
+  "study": "ink-strokes-2026-11-v1",
+  "forms": {
+    "A": {
+      "re6a76698c07f": {
+        "region": "0500p2_2560_1152",
+        "method": "max"
+      },
+      "r2fba5d978532": {
+        "region": "0009b_5120_3072",
+        "method": "max"
+      },
+      "rcafc59a0a631": {
+        "region": "841_1664_2816",
+        "method": "max"
+      },
+      "r7fec520a0e80": {
+        "region": "0500p2_3200_1536",
+        "method": "max"
+      },
+      "r7742fef0ad13": {
+        "region": "841_2048_2944",
+        "method": "max"
+      },
+      "r207b3e717c2d": {
+        "region": "0500p2_3072_2176",
+        "method": "single"
+      },
+      "r72e66443cde0": {
+        "region": "841_1408_3200",
+        "method": "single"
+      },
+      "r5a118ff73510": {
+        "region": "0009b_5504_2816",
+        "method": "single"
+      },
+      "rb5c32ed3158c": {
+        "region": "841_1920_3712",
+        "method": "single"
+      },
+      "r7d3c05a82e78": {
+        "region": "0500p2_3584_1408",
+        "method": "single"
+      }
+    },
+    "B": {
+      "r7852c1883d31": {
+        "region": "0500p2_2560_1152",
+        "method": "single"
+      },
+      "r84d5cb482b5c": {
+        "region": "0009b_5120_3072",
+        "method": "single"
+      },
+      "rc0460b4b7a98": {
+        "region": "841_1664_2816",
+        "method": "single"
+      },
+      "ra4a8384a5e7d": {
+        "region": "0500p2_3200_1536",
+        "method": "single"
+      },
+      "rfa9ffacd6239": {
+        "region": "841_2048_2944",
+        "method": "single"
+      },
+      "rfb2d9a23eaa1": {
+        "region": "0500p2_3072_2176",
+        "method": "max"
+      },
+      "r4bbf5a4f14f3": {
+        "region": "841_1408_3200",
+        "method": "max"
+      },
+      "rdb8315243a1a": {
+        "region": "0009b_5504_2816",
+        "method": "max"
+      },
+      "ra696fb47a3b0": {
+        "region": "841_1920_3712",
+        "method": "max"
+      },
+      "r21f6aba16836": {
+        "region": "0500p2_3584_1408",
+        "method": "max"
+      }
+    }
+  }
+}

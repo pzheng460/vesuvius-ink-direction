@@ -1,0 +1,148 @@
+[
+  {
+    "region": "0500p2_3584_1408",
+    "files_verified": 147,
+    "probe_chunk_yx": [
+      115,
+      49
+    ],
+    "matched": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "sparse_fill": []
+  },
+  {
+    "region": "0500p2_3072_2176",
+    "files_verified": 147,
+    "probe_chunk_yx": [
+      103,
+      76
+    ],
+    "matched": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "sparse_fill": []
+  },
+  {
+    "region": "0500p2_3200_1536",
+    "files_verified": 147,
+    "probe_chunk_yx": [
+      108,
+      56
+    ],
+    "matched": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "sparse_fill": []
+  },
+  {
+    "region": "0500p2_2560_1152",
+    "files_verified": 147,
+    "probe_chunk_yx": [
+      89,
+      45
+    ],
+    "matched": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "sparse_fill": [
+      "inklabels"
+    ]
+  },
+  {
+    "region": "841_1920_3712",
+    "files_verified": 147,
+    "probe_chunk_yx": [
+      63,
+      118
+    ],
+    "matched": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "sparse_fill": []
+  },
+  {
+    "region": "841_2048_2944",
+    "files_verified": 147,
+    "probe_chunk_yx": [
+      72,
+      99
+    ],
+    "matched": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "sparse_fill": []
+  },
+  {
+    "region": "841_1664_2816",
+    "files_verified": 147,
+    "probe_chunk_yx": [
+      59,
+      97
+    ],
+    "matched": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "sparse_fill": []
+  },
+  {
+    "region": "841_1408_3200",
+    "files_verified": 147,
+    "probe_chunk_yx": [
+      53,
+      109
+    ],
+    "matched": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "sparse_fill": [
+      "inklabels"
+    ]
+  },
+  {
+    "region": "0009b_5504_2816",
+    "files_verified": 147,
+    "probe_chunk_yx": [
+      178,
+      97
+    ],
+    "matched": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "sparse_fill": []
+  },
+  {
+    "region": "0009b_5120_3072",
+    "files_verified": 147,
+    "probe_chunk_yx": [
+      169,
+      105
+    ],
+    "matched": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "sparse_fill": [
+      "inklabels"
+    ]
+  }
+]

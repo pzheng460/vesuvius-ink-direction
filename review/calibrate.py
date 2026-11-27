@@ -59,16 +59,16 @@ def fit(root):
             "No support rule met the six development retention constraints"
         )
     scalar = max(cutoffs, key=utility)
-    return dict(
-        radius=best[0],
-        support_cutoff=best[1],
-        candidate_cutoff=128,
-        scalar_control=scalar,
-        calibration_crops=7,
-        minimum_development_tp_retention=0.98,
-        development_mean_fraction_fp_removed=utility(best),
-        development_scalar_mean_fraction_fp_removed=utility(scalar),
-    )
+    return {
+        "radius": best[0],
+        "support_cutoff": best[1],
+        "candidate_cutoff": 128,
+        "scalar_control": scalar,
+        "calibration_crops": 7,
+        "minimum_development_tp_retention": 0.98,
+        "development_mean_fraction_fp_removed": utility(best),
+        "development_scalar_mean_fraction_fp_removed": utility(scalar),
+    }
 
 
 if __name__ == "__main__":

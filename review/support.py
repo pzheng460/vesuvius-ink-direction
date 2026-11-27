@@ -1,11 +1,13 @@
 """Keep three-window ink candidates near a location supported by two windows."""
 
 import argparse
+import os
+import tempfile
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import maximum_filter
 import tifffile
+from scipy.ndimage import maximum_filter
 
 
 def support_mask(maps, radius, support_cutoff):
@@ -41,9 +43,10 @@ def main():
     data = [tifffile.imread(f) for f in (args.minus, args.central, args.plus)]
     hit, keep = support_mask(data, rule["radius"], rule["support_cutoff"])
     state = np.where(keep, 255, np.where(hit, 128, 0)).astype("u1")
-    # An exclusive destination prevents accidental replacement of the probability maps.
-    with args.output.open("xb") as output:
-        tifffile.imwrite(output, state, photometric="minisblack", metadata=None)
+    with tempfile.TemporaryDirectory(dir=args.output.parent) as temp:
+        staged = Path(temp) / "states.tif"
+        tifffile.imwrite(staged, state, photometric="minisblack", metadata=None)
+        os.link(staged, args.output)
 
 
 if __name__ == "__main__":
