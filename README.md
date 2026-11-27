@@ -1,12 +1,18 @@
-# Choosing a depth direction for Vesuvius ink predictions
+# Ink inference on Vesuvius surface renders
 
-Given Villa's forward and reverse probability TIFFs for one surface, `ink_direction.py` recommends which image to read first. When the signal is weak or spatially inconsistent, it asks for human review. Use this after running Villa with `--direction both`. Both inference passes still run. [Official ink detection tutorial](https://scrollprize.org/open_problems/ink_detection)
+Run the official Villa ink model on three adjacent depth windows, inspect the output for each direction, and reproduce comparisons on public scroll labels. The repository also includes ready-to-run OME-Zarr examples and a tool for choosing which depth direction to inspect first.
+
+## Three-window inference on new labeled regions
+
+A runnable Villa wrapper now predicts ink at three neighboring depth windows and preserves each raw TIFF for inspection. On seven previously untested regions across PHerc. 500P2, 841 and 9B, it improved reverse Dice at the fixed threshold on every crop for both published checkpoints relative to the same centered input with one window. More ink was detected, with more false positives. See the equal-compute comparison, official mirror control, per-crop results, and downloadable examples. [Run three-window inference and reproduce the results](depth_windows/README.md)
 
 ## Full-depth PHerc. 500P2 sample
 
 The earlier 0500P2 benchmark below used a Level 1 surface render with shortened depth. We rebuilt one crop from all 65 Level 0 planes and packaged the inference-ready OME-Zarr, registered v2 labels, before/after TIFFs, and scoring script. On this crop, the official Villa CLI's reverse Dice increased from 0.666 to 0.722 on the same mask. The previously published Level 0 repair scored 0.712 on the same crop. The historical table below preserves the original inputs and scores. [Download and reproduce the full-depth example](ph0500p2/README.md) · [Upstream depth-pyramid report](https://github.com/ScrollPrize/villa/issues/2107)
 
 ## Try a real example
+
+Given Villa's forward and reverse probability TIFFs for one surface, `ink_direction.py` recommends which image to read first. When the signal is weak or spatially inconsistent, it asks for human review. Use this after running Villa with `--direction both`. Both inference passes still run. [Official ink detection tutorial](https://scrollprize.org/open_problems/ink_detection)
 
 With Python 3.12 in a virtual environment, install the dependencies and run the command from the repository root.
 
