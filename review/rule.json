@@ -1,0 +1,10 @@
+{
+  "radius": 12,
+  "support_cutoff": 120,
+  "candidate_cutoff": 128,
+  "scalar_control": 130,
+  "calibration_crops": 7,
+  "minimum_development_tp_retention": 0.98,
+  "development_mean_fraction_fp_removed": 0.03079683914664544,
+  "development_scalar_mean_fraction_fp_removed": 0.04855169695536121
+}

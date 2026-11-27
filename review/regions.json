@@ -1,0 +1,92 @@
+[
+  {
+    "specimen": "0500p2",
+    "y": 3584,
+    "x": 1408,
+    "side": 384,
+    "stratum": "dense",
+    "ink": 23652,
+    "background": 29076
+  },
+  {
+    "specimen": "0500p2",
+    "y": 3072,
+    "x": 2176,
+    "side": 384,
+    "stratum": "medium",
+    "ink": 12625,
+    "background": 50350
+  },
+  {
+    "specimen": "0500p2",
+    "y": 3200,
+    "x": 1536,
+    "side": 384,
+    "stratum": "sparse",
+    "ink": 2992,
+    "background": 55807
+  },
+  {
+    "specimen": "0500p2",
+    "y": 2560,
+    "x": 1152,
+    "side": 384,
+    "stratum": "blank",
+    "ink": 0,
+    "background": 56232
+  },
+  {
+    "specimen": "841",
+    "y": 1920,
+    "x": 3712,
+    "side": 384,
+    "stratum": "dense",
+    "ink": 15881,
+    "background": 16957
+  },
+  {
+    "specimen": "841",
+    "y": 2048,
+    "x": 2944,
+    "side": 384,
+    "stratum": "medium",
+    "ink": 15889,
+    "background": 48801
+  },
+  {
+    "specimen": "841",
+    "y": 1664,
+    "x": 2816,
+    "side": 384,
+    "stratum": "sparse",
+    "ink": 769,
+    "background": 17958
+  },
+  {
+    "specimen": "841",
+    "y": 1408,
+    "x": 3200,
+    "side": 384,
+    "stratum": "blank",
+    "ink": 0,
+    "background": 29912
+  },
+  {
+    "specimen": "0009b",
+    "y": 5504,
+    "x": 2816,
+    "side": 384,
+    "stratum": "sparse",
+    "ink": 375,
+    "background": 8924
+  },
+  {
+    "specimen": "0009b",
+    "y": 5120,
+    "x": 3072,
+    "side": 384,
+    "stratum": "blank",
+    "ink": 0,
+    "background": 52402
+  }
+]
