@@ -1,0 +1,58 @@
+[
+  {
+    "specimen": "0500p2",
+    "y": 2944,
+    "x": 1024,
+    "side": 384,
+    "ink": 32592,
+    "background": 32944
+  },
+  {
+    "specimen": "0500p2",
+    "y": 2176,
+    "x": 1152,
+    "side": 384,
+    "ink": 31612,
+    "background": 33924
+  },
+  {
+    "specimen": "0500p2",
+    "y": 3712,
+    "x": 896,
+    "side": 384,
+    "ink": 33192,
+    "background": 31352
+  },
+  {
+    "specimen": "841",
+    "y": 1792,
+    "x": 3328,
+    "side": 384,
+    "ink": 29699,
+    "background": 35837
+  },
+  {
+    "specimen": "841",
+    "y": 2560,
+    "x": 3328,
+    "side": 384,
+    "ink": 14054,
+    "background": 27797
+  },
+  {
+    "specimen": "0009b",
+    "y": 5504,
+    "x": 3200,
+    "side": 384,
+    "ink": 29367,
+    "background": 33697
+  },
+  {
+    "specimen": "0009b",
+    "y": 5376,
+    "x": 2304,
+    "side": 384,
+    "ink": 24735,
+    "background": 40801
+  }
+]

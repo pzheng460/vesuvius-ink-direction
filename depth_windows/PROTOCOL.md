@@ -1,0 +1,11 @@
+# Locked comparison of depth windows for Villa ink detection
+
+The earlier PHerc. 500P2 result measured one crop. This follow-up tests centered sampling and a way of recovering ink whose best depth differs locally. It uses the seed42 step-075000 checkpoint and official Villa inference revision 960d76ac7f32557c2ecf323323288d8f23bb71f1.
+
+Select up to three 384 × 384 crops per specimen from the public v2 validation and supervision masks. Use PHerc. 500P2 segment -1, PHerc. 841 w00 and PHerc. 9B auto_grown_20250919055754487_inp_hr_2um. Exclude earlier model-inspected rectangles. On a 128-pixel grid, rank by the smaller of the two annotated class counts inside the central 256 × 256 region. Require at least 1,024 pixels of each class, break ties by ascending Y, then X, and require a minimum Chebyshev distance of 768 pixels between origins on each surface. Keep every selected crop. The sample favors writing with labeled background. Record the manifest before running predictions.
+
+Compare (a) the published valid-voxel block mean, (b) the previously published symmetric, centered depth sampling, (c) taking the pixelwise maximum of three shifted predictions with the centered input, and (d) the same three-window maximum with the block-mean input as an equal-compute control. The three windows copy the end planes as needed and shift the 17-plane input by −1, 0 and +1 output plane. Both pooling methods use all 65 source planes and the same 4 × 4 XY mean.
+
+Primary endpoint: reverse-direction Dice at uint8 ≥128, averaged equally over the three specimen means. Reverse was the stronger direction in earlier experiments on these surfaces. All methods use the same direction. Report both directions separately, per-crop scores, precision, recall, false positives, and tie-aware average precision using the raw 8-bit maps. Check the simple alternative of lowering the single-window cutoff to uint8 ≥119 (the earlier 0.465 threshold rounded up). No direction selection, threshold fitting, model training or crop replacement on these results. If the approaches disagree by specimen, preserve the failures. If a multi-window gain only appears at the fixed cutoff, describe that separately from any evidence about ranking quality.
+
+These tests measure consistency with published ink labels. Human legibility and actual community use require separate evidence.
