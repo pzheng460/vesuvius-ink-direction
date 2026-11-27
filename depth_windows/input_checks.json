@@ -1,0 +1,100 @@
+[
+  {
+    "crop": "0500p2_2944_1024",
+    "source_chunks": 144,
+    "block_mean_equal": true,
+    "matched_label_layers": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "probe_chunk_yx": [
+      100,
+      41
+    ]
+  },
+  {
+    "crop": "0500p2_2176_1152",
+    "source_chunks": 144,
+    "block_mean_equal": true,
+    "matched_label_layers": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "probe_chunk_yx": [
+      71,
+      39
+    ]
+  },
+  {
+    "crop": "0500p2_3712_896",
+    "source_chunks": 144,
+    "block_mean_equal": true,
+    "matched_label_layers": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "probe_chunk_yx": [
+      124,
+      31
+    ]
+  },
+  {
+    "crop": "841_1792_3328",
+    "source_chunks": 144,
+    "block_mean_equal": true,
+    "matched_label_layers": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "probe_chunk_yx": [
+      62,
+      108
+    ]
+  },
+  {
+    "crop": "841_2560_3328",
+    "source_chunks": 144,
+    "block_mean_equal": true,
+    "matched_label_layers": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "probe_chunk_yx": [
+      85,
+      107
+    ]
+  },
+  {
+    "crop": "0009b_5504_3200",
+    "source_chunks": 144,
+    "block_mean_equal": true,
+    "matched_label_layers": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "probe_chunk_yx": [
+      177,
+      106
+    ]
+  },
+  {
+    "crop": "0009b_5376_2304",
+    "source_chunks": 144,
+    "block_mean_equal": true,
+    "matched_label_layers": [
+      "inklabels",
+      "supervision_mask",
+      "validation_mask"
+    ],
+    "probe_chunk_yx": [
+      172,
+      79
+    ]
+  }
+]
