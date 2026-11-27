@@ -1,8 +1,8 @@
 """Score every locked crop from probability TIFFs, then average within specimens."""
 
 import argparse
-from collections import defaultdict
 import json
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -31,14 +31,14 @@ def measures(prediction, reference):
     for threshold in (119, 128):
         i = 255 - threshold
         tp, fp, fn = map(int, (positive[i], negative[i], positive[-1] - positive[i]))
-        res[str(threshold)] = dict(
-            tp=tp,
-            fp=fp,
-            fn=fn,
-            dice=2 * tp / (2 * tp + fp + fn),
-            precision=float(precision[i]),
-            recall=tp / (tp + fn),
-        )
+        res[str(threshold)] = {
+            "tp": tp,
+            "fp": fp,
+            "fn": fn,
+            "dice": 2 * tp / (2 * tp + fp + fn),
+            "precision": float(precision[i]),
+            "recall": tp / (tp + fn),
+        }
     return res
 
 

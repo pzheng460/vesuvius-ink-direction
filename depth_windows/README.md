@@ -10,7 +10,7 @@ Use a working BF16-capable CUDA installation of the [pinned Villa ink detector](
 python depth_windows/predict.py surface.zarr step-075000.pth results --direction reverse
 ```
 
-Open `results/max-reverse.tif` to inspect the combined map. The `single`, `minus` and `plus` TIFFs show the individual predictions. For a segment with unknown depth direction, use `--direction both` and inspect both sets. The tool copies end planes at the two depth boundaries and processes XY tiles when building the padded input. The maximum can expose false positives, particularly when a reader uses a fixed cutoff.
+Open `results/max-reverse.tif` to inspect the combined map. The `single`, `minus` and `plus` TIFFs show the individual predictions. For a segment with unknown depth direction, use `--direction both` and inspect both sets. The tool copies end planes at the two depth boundaries and processes XY tiles when building the padded input and merging the three output TIFFs. The merger uses tifffile and imagecodecs for tiled LZW TIFFs. The maximum can expose false positives, particularly when a reader uses a fixed cutoff.
 
 ## What happened on seven fresh crops?
 

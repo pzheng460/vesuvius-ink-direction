@@ -39,7 +39,14 @@ def select(cache):
                 continue
             chosen.append((y, x))
             picks.append(
-                dict(specimen=specimen, y=y, x=x, side=SIDE, ink=pos, background=neg)
+                {
+                    "specimen": specimen,
+                    "y": y,
+                    "x": x,
+                    "side": SIDE,
+                    "ink": pos,
+                    "background": neg,
+                }
             )
             if len(chosen) == 3:
                 break

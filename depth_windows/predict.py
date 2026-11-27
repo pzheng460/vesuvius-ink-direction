@@ -1,13 +1,14 @@
 """Apply three depth windows to a 17-plane local Zarr with the pinned Villa model."""
 
 import argparse
-from dataclasses import replace
 import logging
-from pathlib import Path
 import tempfile
+from contextlib import ExitStack
+from dataclasses import replace
+from pathlib import Path
 
 import numpy as np
-from PIL import Image
+import tifffile
 import torch
 import zarr
 from vesuvius.ink_detection.inference import infer as villa
@@ -73,6 +74,34 @@ def padded_volume(source, destination):
             padded[area] = np.concatenate([tile[:1], tile, tile[-1:]], axis=0)
 
 
+def fuse(paths, destination):
+    # Villa writes tiled TIFFs. Decode only the tiles needed for the output tile.
+    with ExitStack() as stack:
+        arrays = []
+        for path in paths:
+            tif = stack.enter_context(tifffile.TiffFile(path))
+            store = stack.enter_context(tif.pages[0].aszarr())
+            arrays.append(zarr.open_array(store, mode="r"))
+        h, w = arrays[0].shape
+
+        def tiles():
+            for y in range(0, h, 128):
+                for x in range(0, w, 128):
+                    area = np.s_[y : y + 128, x : x + 128]
+                    yield np.maximum.reduce([a[area] for a in arrays])
+
+        tifffile.imwrite(
+            destination,
+            tiles(),
+            shape=(h, w),
+            dtype=np.uint8,
+            tile=(128, 128),
+            compression="lzw",
+            bigtiff=True,
+            metadata=None,
+        )
+
+
 def predict(source, output, engine, directions):
     if output.exists():
         raise FileExistsError(output)
@@ -98,13 +127,12 @@ def predict(source, output, engine, directions):
                     layer_direction=direction,
                 )
         for direction in directions:
-            with Image.open(dest / f"single-{direction}.tif") as image:
-                fused = np.array(image)
-            for name in ("minus", "plus"):
-                with Image.open(dest / f"{name}-{direction}.tif") as image:
-                    np.maximum(fused, np.asarray(image), out=fused)
-            Image.fromarray(fused).save(
-                dest / f"max-{direction}.tif", compression="tiff_lzw"
+            fuse(
+                [
+                    dest / f"{name}-{direction}.tif"
+                    for name in ("minus", "single", "plus")
+                ],
+                dest / f"max-{direction}.tif",
             )
         dest.rename(output)
 

@@ -7,10 +7,9 @@ import json
 from pathlib import Path
 
 import numpy as np
+import zarr
 from numcodecs import get_codec
 from PIL import Image
-import zarr
-
 from prepare import KINDS, PROFILES, fetch, mask_paths, metadata
 
 
@@ -62,13 +61,13 @@ def check(item, root, cache, upstream):
                 image.crop((128 * col, 128 * row, 128 * (col + 1), 128 * (row + 1)))
             )[2::4, 2::4]
         np.testing.assert_array_equal(tile > 0, a[32, 2::4, 2::4] > 0)
-    return dict(
-        crop=folder.name,
-        source_chunks=(side // 32) ** 2,
-        block_mean_equal=True,
-        matched_label_layers=list(KINDS),
-        probe_chunk_yx=[row, col],
-    )
+    return {
+        "crop": folder.name,
+        "source_chunks": (side // 32) ** 2,
+        "block_mean_equal": True,
+        "matched_label_layers": list(KINDS),
+        "probe_chunk_yx": [row, col],
+    }
 
 
 if __name__ == "__main__":

@@ -1,19 +1,19 @@
 """Prepare public Level 0 ink crops on the same grid as the v2 labels."""
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
-from pathlib import Path
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from time import sleep
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
 import numpy as np
+import zarr
 from numcodecs import get_codec
 from PIL import Image
-import zarr
 
 PROFILES = {
     "0500p2": ("-1", "-1", 2.215),
@@ -156,41 +156,44 @@ def prepare(specimen, y, x, side, out, cache, workers):
             # The block mean's last slab contains only plane 64. Its affine describes interior centers.
             z0 = 1.5 if method == "block" else 0
             group.attrs["multiscales"] = [
-                dict(
-                    version="0.4",
-                    axes=[dict(name=n, type="space", unit="micrometer") for n in "zyx"],
-                    datasets=[
-                        dict(
-                            path="0",
-                            coordinateTransformations=[
-                                dict(type="scale", scale=[um * 4] * 3),
-                                dict(
-                                    type="translation",
-                                    translation=[
+                {
+                    "version": "0.4",
+                    "axes": [
+                        {"name": n, "type": "space", "unit": "micrometer"}
+                        for n in "zyx"
+                    ],
+                    "datasets": [
+                        {
+                            "path": "0",
+                            "coordinateTransformations": [
+                                {"type": "scale", "scale": [um * 4] * 3},
+                                {
+                                    "type": "translation",
+                                    "translation": [
                                         (z0 - 32) * um,
                                         (4 * y + 1.5) * um,
                                         (4 * x + 1.5) * um,
                                     ],
-                                ),
+                                },
                             ],
-                        )
+                        }
                     ],
-                )
+                }
             ]
         Image.fromarray(np.where(valid, labels * 255, 128).astype(np.uint8)).save(
             dest / "reference.png"
         )
         (dest / "sources.json").write_text(
             json.dumps(
-                dict(
-                    specimen=specimen,
-                    segment=seg,
-                    origin_yx=[y, x],
-                    side=side,
-                    source_um=um,
-                    source=f"{ORIGIN}/{specimen}/{seg}",
-                    sha256=digests,
-                ),
+                {
+                    "specimen": specimen,
+                    "segment": seg,
+                    "origin_yx": [y, x],
+                    "side": side,
+                    "source_um": um,
+                    "source": f"{ORIGIN}/{specimen}/{seg}",
+                    "sha256": digests,
+                },
                 indent=2,
             )
             + "\n"
